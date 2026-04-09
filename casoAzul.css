@@ -1,0 +1,92 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  min-height: 100vh;
+}
+
+.cabecera,
+.navegacion,
+.articulo,
+.lateral,
+.pie {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+}
+
+.cabecera    { background-color: #0099dd; }
+.navegacion  { background-color: #0099dd; }
+.articulo    { background-color: #bbbbbb; color: #333; }
+.lateral     { background-color: #0099dd; }
+.pie         { background-color: #0066bb; }
+
+/* 
+   MOBILE  */
+
+.contenedor {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 2fr auto auto auto;
+  grid-template-areas:
+    "cabecera"
+    "articulo"
+    "navegacion"
+    "lateral"
+    "pie";
+}
+
+.cabecera   { grid-area: cabecera; }
+.zona-central {
+  display: contents; 
+}
+.navegacion { grid-area: navegacion; }
+.articulo   { grid-area: articulo; }
+.lateral    { grid-area: lateral; }
+.pie        { grid-area: pie; }
+
+/* 
+   DESKTOP — pantalla grande (mayor a 1024px)
+
+    */
+
+@media (width >= 1025px) {
+
+  .contenedor {
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "cabecera  cabecera  cabecera"
+      "navegacion articulo  lateral"
+      "pie       pie       pie";
+  }
+}
+
+/* Botón de navegación */
+.boton-contenedor {
+  padding: 1rem;
+  background-color: #f0f0f0;
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  background-color: #0099dd;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.boton:hover {
+  background-color: #0077bb;
+}
